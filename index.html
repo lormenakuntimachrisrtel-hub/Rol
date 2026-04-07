@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casino Pro</title>
+
+<style>
+body {
+  margin:0;
+  font-family:Arial;
+  background:#000;
+  color:white;
+  text-align:center;
+}
+
+h1 { color:gold; }
+
+input {
+  padding:10px;
+  margin:5px;
+  width:80px;
+  text-align:center;
+}
+
+button {
+  padding:15px 25px;
+  font-size:16px;
+  background:gold;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+#result { margin-top:20px; font-size:22px; }
+#hearts { margin-top:10px; font-size:22px; color:red; }
+#adBox { display:none; margin-top:20px; background:#111; padding:15px; }
+#adBtn { display:none; margin-top:15px; }
+</style>
+</head>
+
+<body>
+
+<h1>🎰 Casino Loterie 🎰</h1>
+
+<div id="hearts">❤️❤️❤️❤️❤️</div>
+
+<p>Choisis 3 nombres (1 à 50)</p>
+
+<input type="number" id="n1" min="1" max="50" placeholder="1">
+<input type="number" id="n2" min="1" max="50" placeholder="2">
+<input type="number" id="n3" min="1" max="50" placeholder="3">
+
+<br>
+
+<button onclick="play()">Jouer</button>
+
+<div id="result"></div>
+
+<button id="adBtn" onclick="watchAds()">📺 Regarder 2 pubs pour rejouer</button>
+
+<div id="adBox"></div>
+
+<script>
+
+let hearts = 5;
+let adsWatched = 0;
+
+function updateHearts() {
+  document.getElementById("hearts").innerHTML = "❤️".repeat(hearts);
+}
+
+function play() {
+
+  let n1 = parseInt(document.getElementById("n1").value);
+  let n2 = parseInt(document.getElementById("n2").value);
+  let n3 = parseInt(document.getElementById("n3").value);
+
+  let r1 = Math.floor(Math.random() * 50) + 1;
+  let r2 = Math.floor(Math.random() * 50) + 1;
+  let r3 = Math.floor(Math.random() * 50) + 1;
+
+  if (hearts <= 0) {
+    document.getElementById("result").innerHTML =
+      "💸 Plus de cœurs ! Regarde des pubs pour continuer.";
+    document.getElementById("adBtn").style.display = "block";
+    return;
+  }
+
+  if (n1 === r1 && n2 === r2 && n3 === r3) {
+
+    hearts = 5; // reset jackpot
+    document.getElementById("result").innerHTML =
+      `🎉 JACKPOT ! ${r1}-${r2}-${r3} ❤️ (cœurs restaurés)`;
+
+  } else {
+
+    hearts -= 1;
+
+    document.getElementById("result").innerHTML =
+      `❌ Perdu ! Tirage : ${r1}-${r2}-${r3} (-1 cœur)`;
+  }
+
+  if (hearts <= 0) {
+    hearts = 0;
+    document.getElementById("adBtn").style.display = "block";
+  }
+
+  updateHearts();
+}
+
+function watchAds() {
+
+  document.getElementById("adBox").style.display = "block";
+
+  if (adsWatched === 0) {
+    document.getElementById("adBox").innerHTML =
+      "📺 Publicité 1 en cours...";
+
+    setTimeout(() => {
+      adsWatched++;
+      document.getElementById("adBox").innerHTML =
+        "✅ Pub 1 terminée. Clique encore.";
+    }, 3000);
+
+  } else if (adsWatched === 1) {
+    document.getElementById("adBox").innerHTML =
+      "📺 Publicité 2 en cours...";
+
+    setTimeout(() => {
+      adsWatched = 0;
+      hearts = 5;
+
+      document.getElementById("adBox").innerHTML =
+        "🎉 Tu as récupéré tes 5 cœurs !";
+
+      document.getElementById("adBtn").style.display = "none";
+
+      updateHearts();
+
+    }, 3000);
+  }
+}
+
+updateHearts();
+
+</script>
+
+</body>
+</html>
